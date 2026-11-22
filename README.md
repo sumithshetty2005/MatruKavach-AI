@@ -2,7 +2,7 @@
 
 **MatruKavach AI is an executive-grade maternal health-tech platform and multi-agent clinical decision-support system designed to reduce preventable maternal mortality across underserved rural populations. By uniting multilingual Indic voice intake, deterministic clinical risk stratification, real-time planetary meteorological compounding, and combinatorial emergency referral routing, the platform enables frontline health workers and clinicians to intervene before high-risk complications become fatal.**
 
-[![API Documentation](https://img.shields.io/badge/API_Docs-FastAPI_Swagger-009688?style=for-the-badge&logo=fastapi&logoColor=white)](http://localhost:8000/docs)
+[![Live Platform](https://img.shields.io/badge/Live_Platform-matru--kavach--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://matru-kavach-ai.vercel.app)
 [![Core Technology Stack](https://img.shields.io/badge/Tech_Stack-Next.js_14_%7C_FastAPI_%7C_LangGraph_%7C_Sarvam_AI_%7C_OR--Tools-0052CC?style=for-the-badge)](https://github.com/sumithshetty2005/MatruKavach-AI)
 [![Observability Tracing](https://img.shields.io/badge/Observability-Arize_Phoenix_OTel-FF6B6B?style=for-the-badge)](http://localhost:6006)
 
@@ -28,14 +28,26 @@ Maternal mortality remains one of the most preventable yet persistent public hea
 <table>
   <tr>
     <td width="50%" align="center">
-      <img src="docs/screenshots/clinical-dashboard.png" alt="Clinical Risk Dashboard" />
+      <img src="docs/screenshots/landing-hero.png" alt="Public Maternal Health Gateway" />
       <br />
-      <em><b>Clinical Intelligence & ASHA Triage Dashboard</b><br />Role-based dashboard featuring real-time risk scores (1–10), physiological anomaly tagging, Open-Meteo environmental compounding, and longitudinal vital trend timelines.</em>
+      <em><b>Public Maternal Health Gateway</b><br />Localized multi-language landing portal connecting expectant mothers, ASHA frontline workers, and medical officers.</em>
     </td>
     <td width="50%" align="center">
-      <img src="docs/screenshots/referral-routing.png" alt="Emergency Referral Routing" />
+      <img src="docs/screenshots/asha-maternal-dashboard.jpg" alt="ASHA Clinical Triage & Profile" />
       <br />
-      <em><b>Google OR-Tools Referral & Dispatch Optimization</b><br />Risk-prioritized Vehicle Routing Problem (VRP) solver with road-curvature terrain factors, autonomous travel mode selection (walking vs. two-wheeler), and Google Maps deep links.</em>
+      <em><b>ASHA Frontline Clinical Triage & Profile</b><br />Active maternal health tracking with historical risk assessments, EHR baseline parameters, and frontline consultation notes.</em>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/doctor-consultation-qr.png" alt="Doctor Consultation & QR Referral Hub" />
+      <br />
+      <em><b>Doctor Consultation Hub & Secure QR Share</b><br />Clinical vitals inspection, flagged pathologies, and time-limited 24-hr cryptographic JWT QR code generation for inter-facility transfers.</em>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/screenshots/admin-orchestrator.jpg" alt="Admin Multi-Agent Orchestrator" />
+      <br />
+      <em><b>Admin Multi-Agent Orchestration Hub</b><br />Centralized system telemetry, ASHA shift visit monitoring, and dynamic population-level risk distribution analytics.</em>
     </td>
   </tr>
 </table>
@@ -337,8 +349,11 @@ MatruKavach AI/
 │   ├── socket_instance.py       # Shared Socket.IO server instance
 │   └── telegram_poller.py       # Asynchronous Telegram long-polling service
 ├── docs/
-│   ├── screenshots/             # Interface screenshots for clinical documentation
-│   │   └── .gitkeep
+│   ├── screenshots/             # Production UI interface captures
+│   │   ├── landing-hero.png
+│   │   ├── asha-maternal-dashboard.jpg
+│   │   ├── doctor-consultation-qr.png
+│   │   └── admin-orchestrator.jpg
 │   ├── architecture.png         # Legacy system architecture diagram
 │   ├── features_inventory.md    # Exhaustive technical feature tracking manifest
 │   ├── instructions.txt         # Operational notes
@@ -490,16 +505,6 @@ docker-compose down
 | **Frontline Travel Efficiency** | **20% to 35% Reduction** in transit overhead | Google OR-Tools VRP route scheduling minimizes unnecessary transit distance while ensuring high-risk mothers receive prioritized morning visits. |
 | **Linguistic Inclusivity** | **7 Major Indic Languages** (900M+ native speakers) | Eliminates literacy and technological barriers by enabling voice-first symptom reporting over basic Telegram without specialized app installs. |
 | **Clinical Decision Auditability** | **100% Human-in-the-Loop** verification | Prevents hallucinated or unauthorized therapeutic plans by requiring clinician confirmation before final care-plan emission. |
-
----
-
-## Team & Credits
-
-MatruKavach AI is developed by **Sumith Shetty** as an advanced maternal health-tech platform and multi-agent clinical decision-support ecosystem.
-
-- **Lead Engineer & Architect:** Sumith Shetty ([@sumithshetty2005](https://github.com/sumithshetty2005))
-- **Repository:** [https://github.com/sumithshetty2005/MatruKavach-AI](https://github.com/sumithshetty2005/MatruKavach-AI)
-- **Clinical AI Focus:** Multi-Agent Systems, Indic NLP, Planetary Health Compounding, and Operations Research for Frontline Maternal Care.
 
 ---
 
