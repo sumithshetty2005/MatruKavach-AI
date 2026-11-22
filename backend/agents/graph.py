@@ -1,18 +1,20 @@
+import os
+import json
 from typing import TypedDict, List, Dict, Any, Annotated, Optional
+from pydantic import BaseModel, Field
+
 from langgraph.graph import StateGraph, START, END
-from langgraph.prebuilt import ToolNode
 from langgraph.checkpoint.memory import MemorySaver
-from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage, ToolMessage
+from langchain_core.messages import BaseMessage, HumanMessage, SystemMessage
 from langgraph.graph.message import add_messages
+
 from .clinical import assess_clinical_risk, ClinicalVitals
 from .geospatial import get_environmental_data, Coordinates
 from .nutrition import generate_nutrition_advice
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_groq import ChatGroq
-from pydantic import BaseModel, Field
-import os
-import json
 
+# --- State Schemas ---
 class PlanetaryIntelligence(BaseModel):
     temperature_c: float
     heat_index: float
@@ -22,6 +24,8 @@ class PlanetaryIntelligence(BaseModel):
 class GraphState(TypedDict):
     mother_id: str
     name: str
+    latitude: float   # <--- Add dynamic latitude
+    longitude: float  # <--- Add dynamic longitude
     clinical_vitals: ClinicalVitals
     planetary_intelligence: PlanetaryIntelligence
     
@@ -36,7 +40,7 @@ class GraphState(TypedDict):
     final_risk_score: float
     risk_level: str
 
-    escalation_status: str  # "NORMAL" or "EMERGENCY_ALERT_DISPATCHED"
+    escalation_status: str
     doctor_approval: bool
     doctor_override_notes: str
 
@@ -52,17 +56,8 @@ class GuidanceOutput(BaseModel):
     environmental_safety_protocols: List[str] = Field(description="List of environmental safety protocols.")
     medication_monitoring: List[str] = Field(description="List of medication and monitoring recommendations.")
 
-# Register tools for ReAct Agent
-tools_list = [assess_clinical_risk, get_environmental_data, generate_nutrition_advice]
-tool_node = ToolNode(tools_list)
-
+# --- Enterprise LLM Gateway ---
 def get_llm_model(structured: bool = False):
-    """
-    Enterprise Model Fallback Gateway
-    1. Primary Model: openai/gpt-oss-120b via Groq
-    2. Tier-2 Fallback: qwen/qwen3.6-27b via Groq
-    3. Tier-3 Fallback: gemini-2.5-flash via Google
-    """
     groq_api_key = os.environ.get("GROQ_API_KEY", "")
     google_api_key = os.environ.get("GOOGLE_API_KEY", "")
     
@@ -87,91 +82,69 @@ def get_llm_model(structured: bool = False):
         except Exception as e:
             print(f"Fallback model failed ({item['model']}): {e}")
             
-    # Absolute default fallback
-    llm = ChatGoogleGenerativeAI(model="gemini-1.5-flash", temperature=0.1, api_key=google_api_key)
+    llm = ChatGoogleGenerativeAI(model="gemini-2.5-flash", temperature=0.1, api_key=google_api_key)
     if structured:
         return llm.with_structured_output(GuidanceOutput)
     return llm
 
-def agent_node(state: GraphState) -> Dict:
-    try:
-        llm = get_llm_model(structured=False)
-        model_with_tools = llm.bind_tools(tools_list)
+# --- Dedicated Sub-Agent Nodes ---
+
+def clinical_agent_node(state: GraphState) -> Dict:
+    """Agent 1: Analyzes clinical vitals and evaluates baseline physiological risks."""
+    vitals = state["clinical_vitals"]
+    res = assess_clinical_risk.invoke({
+        "systolic_bp": vitals.systolic_bp,
+        "diastolic_bp": vitals.diastolic_bp,
+        "weight_kg": vitals.weight_kg,
+        "hemoglobin": vitals.hemoglobin,
+        "glucose": vitals.glucose,
+        "gestational_age_weeks": vitals.gestational_age_weeks,
+        "extra_symptoms": vitals.extra_symptoms or ""
+    })
+    return {
+        "clinical_score": res.get("clinical_risk_score", 1.0),
+        "clinical_flags": res.get("flags", [])
+    }
+
+def geospatial_agent_node(state: GraphState) -> Dict:
+    """Agent 2: Dynamically fetches environmental indicators via Open-Meteo for the patient's location."""
+    # Pull dynamic coordinates from state (with fallback to default if missing)
+    lat = state.get("latitude", 19.072)
+    lon = state.get("longitude", 72.882)
+    
+    # Invoke the tool function with dynamic coordinates
+    env_res = get_environmental_data.invoke({
+        "latitude": lat,
+        "longitude": lon
+    })
+    
+    flags = []
+    heat_idx = env_res.get("heat_index", 30.0)
+    pm25 = env_res.get("aqi_pm25", 50.0)
+    
+    if heat_idx > 35.0:
+        flags.append(f"Elevated Heat Index ({heat_idx:.1f}°C)")
+    if pm25 > 100.0:
+        flags.append(f"High Ambient AQI/PM2.5 ({pm25:.1f})")
+    
+    if not flags:
+        flags.append("Optimal Ambient Conditions (Temp & Air Quality Normal)")
         
-        # Mask PII in prompt history
-        masked_messages = []
-        for msg in state["messages"]:
-            content = msg.content
-            if isinstance(content, str) and state.get("name"):
-                content = content.replace(state["name"], "[PATIENT_ANONYMOUS]")
-            
-            if isinstance(msg, HumanMessage):
-                masked_messages.append(HumanMessage(content=content))
-            elif isinstance(msg, SystemMessage):
-                masked_messages.append(SystemMessage(content=content))
-            else:
-                masked_messages.append(msg)
-                
-        response = model_with_tools.invoke(masked_messages)
-        return {"messages": [response]}
-    except Exception as e:
-        print(f"Agent LLM invocation failed: {e}. Activating deterministic rules fallback.")
-        
-        # Directly invoke our tools with state parameters
-        vitals = state["clinical_vitals"]
-        clinical_res = assess_clinical_risk.invoke({
-            "systolic_bp": vitals.systolic_bp,
-            "diastolic_bp": vitals.diastolic_bp,
-            "weight_kg": vitals.weight_kg,
-            "hemoglobin": vitals.hemoglobin,
-            "glucose": vitals.glucose,
-            "gestational_age_weeks": vitals.gestational_age_weeks,
-            "extra_symptoms": vitals.extra_symptoms or ""
-        })
-        
-        env_res = get_environmental_data.invoke({
-            "latitude": 19.072,
-            "longitude": 72.882
-        })
-        
-        from langchain_core.messages import AIMessage, ToolMessage
-        
-        # Simulate LLM tool calls and outputs so the subsequent edges/nodes function correctly
-        ai_msg = AIMessage(
-            content="Fallback reasoning: Running clinical risk and geospatial tools due to LLM error.",
-            tool_calls=[
-                {"name": "assess_clinical_risk", "args": {}, "id": "call_1"},
-                {"name": "get_environmental_data", "args": {}, "id": "call_2"}
-            ]
-        )
-        
-        tool_msg_1 = ToolMessage(
-            content=json.dumps(clinical_res),
-            name="assess_clinical_risk",
-            tool_call_id="call_1"
-        )
-        
-        tool_msg_2 = ToolMessage(
-            content=json.dumps(env_res),
-            name="get_environmental_data",
-            tool_call_id="call_2"
-        )
-        
-        return {
-            "messages": [ai_msg, tool_msg_1, tool_msg_2]
-        }
+    return {
+        "environmental_flags": flags,
+        "environmental_impact": env_res.get("message", "Environmental parameters monitored.")
+    }
 
 def evaluate_risk_node(state: GraphState) -> Dict:
-    """
-    Evaluates risk dynamically from the messages state and writes parameters straight to the state before the HITL interruption.
-    """
+    """Agent 3: Synthesizes clinical and environmental indicators against historical trends."""
     try:
         llm = get_llm_model(structured=True)
         
         prompt = f"""
         You are an expert AI Clinical Advisor evaluating maternal health risk based on the vitals, local environment parameters, and historical EHR baselines.
-        Review the vitals, tools execution logs, history, and EHR baselines:
-        {state["messages"]}
+        
+        Clinical Flags: {state.get('clinical_flags')}
+        Environmental Flags: {state.get('environmental_flags')}
         
         Historical EHR Baselines:
         - Historical Hemoglobin: {state.get('historical_hb')} g/dL
@@ -181,15 +154,9 @@ def evaluate_risk_node(state: GraphState) -> Dict:
         - Hemoglobin: {state['clinical_vitals'].hemoglobin} g/dL
         - Blood Pressure: {state['clinical_vitals'].systolic_bp}/{state['clinical_vitals'].diastolic_bp} mmHg
         
-        CRITICAL TASK: Cross-reference current vitals against the historical EHR baselines. If hemoglobin has dropped significantly (e.g. >= 1.5 g/dL drop) or blood pressure has risen significantly (e.g. >= 20 mmHg increase in systolic or >= 15 mmHg increase in diastolic) compared to the historical baseline, you MUST flag this deteriorating maternal health trend in the clinical justification and increase the risk score accordingly.
+        CRITICAL TASK: Cross-reference current vitals against historical EHR baselines. If hemoglobin has dropped significantly (>= 1.5 g/dL drop) or blood pressure has risen significantly (>= 20 mmHg systolic or >= 15 mmHg diastolic), flag this deteriorating trend in the justification and adjust the risk score.
         
-        Provide the structured output matching the GuidanceOutput schema:
-        - clinical_risk_score: A float from 1.0 to 10.0 based on BP, Hemoglobin, Glucose, and Environmental compounding.
-        - risk_level: LOW, MODERATE, HIGH, or CRITICAL.
-        - clinical_justification: Explaining the risk score citing exact temp/AQI and detailing any deteriorating maternal health trends.
-        - clinical_dietary_plan: List of dietary actions.
-        - environmental_safety_protocols: List of safety recommendations.
-        - medication_monitoring: List of monitoring actions.
+        Provide the structured output matching the GuidanceOutput schema.
         """
         
         masked_prompt = prompt
@@ -198,7 +165,6 @@ def evaluate_risk_node(state: GraphState) -> Dict:
             
         response = llm.invoke([HumanMessage(content=masked_prompt)])
         
-        # Write variables directly to state
         return {
             "clinical_score": response.clinical_risk_score,
             "final_risk_score": response.clinical_risk_score,
@@ -211,51 +177,23 @@ def evaluate_risk_node(state: GraphState) -> Dict:
             }
         }
     except Exception as e:
-        print("Structured risk evaluation failed. Executing deterministic rules fallback.")
+        print(f"Structured risk evaluation failed ({e}). Running deterministic fallback.")
         
-        # Directly invoke our tools using input vitals from the state (100% resilient)
-        vitals = state["clinical_vitals"]
-        try:
-            clinical_res = assess_clinical_risk.invoke({
-                "systolic_bp": vitals.systolic_bp,
-                "diastolic_bp": vitals.diastolic_bp,
-                "weight_kg": vitals.weight_kg,
-                "hemoglobin": vitals.hemoglobin,
-                "glucose": vitals.glucose,
-                "gestational_age_weeks": vitals.gestational_age_weeks,
-                "extra_symptoms": vitals.extra_symptoms or ""
-            })
-            clinical_score = clinical_res.get("clinical_risk_score", 1.0)
-            clinical_flags = clinical_res.get("flags", [])
-        except Exception:
-            clinical_score = 1.0
-            clinical_flags = []
-            
-        environmental_flags = []
-        env = state.get("planetary_intelligence")
-        if env:
-            try:
-                if env.heat_index > 40:
-                    environmental_flags.append(f"Extreme Heat Index ({env.heat_index:.1f}°C)")
-                if env.aqi > 150:
-                    environmental_flags.append(f"High PM2.5 Levels ({env.aqi:.1f})")
-            except Exception:
-                pass
-
-        # Cross-reference historical trends for fallback
+        base_score = state.get("clinical_score", 1.0)
+        clinical_flags = list(state.get("clinical_flags", []))
+        environmental_flags = state.get("environmental_flags", [])
+        
+        # Historical trend analysis
         h_hb = state.get("historical_hb")
         h_bp = state.get("historical_bp")
-        current_hb = vitals.hemoglobin
-        current_sbp = vitals.systolic_bp
-        current_dbp = vitals.diastolic_bp
+        current_hb = state["clinical_vitals"].hemoglobin
+        current_sbp = state["clinical_vitals"].systolic_bp
+        current_dbp = state["clinical_vitals"].diastolic_bp
         
-        trend_flags = []
         justification_parts = []
         if h_hb is not None and (h_hb - current_hb) >= 1.5:
-            clinical_score += 2.0
-            flag_msg = f"Deteriorating Trend: Hb dropped from {h_hb} to {current_hb} g/dL"
-            trend_flags.append(flag_msg)
-            justification_parts.append(flag_msg)
+            base_score += 2.0
+            justification_parts.append(f"Deteriorating Trend: Hb dropped from {h_hb} to {current_hb} g/dL")
             
         if h_bp:
             try:
@@ -263,16 +201,11 @@ def evaluate_risk_node(state: GraphState) -> Dict:
                 h_sbp = int(parts[0])
                 h_dbp = int(parts[1]) if len(parts) > 1 else 80
                 if (current_sbp - h_sbp) >= 20 or (current_dbp - h_dbp) >= 15:
-                    clinical_score += 2.0
-                    flag_msg = f"Deteriorating Trend: BP rose from {h_bp} to {current_sbp}/{current_dbp} mmHg"
-                    trend_flags.append(flag_msg)
-                    justification_parts.append(flag_msg)
+                    base_score += 2.0
+                    justification_parts.append(f"Deteriorating Trend: BP rose from {h_bp} to {current_sbp}/{current_dbp} mmHg")
             except Exception:
                 pass
-        
-        clinical_flags.extend(trend_flags)
 
-        base_score = clinical_score
         multiplier = 1.0
         for flag in environmental_flags:
             if "Extreme Heat" in flag: multiplier += 0.3
@@ -290,18 +223,9 @@ def evaluate_risk_node(state: GraphState) -> Dict:
             fallback_justification += " Deteriorating maternal trends detected: " + "; ".join(justification_parts) + "."
         
         return {
-            "clinical_score": clinical_score,
-            "clinical_flags": clinical_flags,
-            "environmental_flags": environmental_flags,
             "final_risk_score": final_score,
             "risk_level": risk_level,
-            "clinical_justification": fallback_justification,
-            "nutrition_advice": {
-                "Fallback Guidance": [
-                    "Maintain a balanced diet with plenty of seasonal vegetables and fruits.",
-                    "Continue standard prenatal supplements as prescribed."
-                ]
-            }
+            "clinical_justification": fallback_justification
         }
 
 def route_risk_level(state: GraphState) -> str:
@@ -313,40 +237,47 @@ def route_risk_level(state: GraphState) -> str:
     )
     if is_emergency:
         return "emergency_agent"
-    return "generate_guidance"
-
-def should_continue(state: GraphState) -> str:
-    messages = state["messages"]
-    last_message = messages[-1]
-    if last_message.tool_calls:
-        return "tools"
-    return "evaluate_risk"
+    return "nutrition_agent"
 
 def emergency_agent_node(state: GraphState) -> Dict:
-    print(f"[ALERT] Twilio webhook trigger activated for Mother ID: {state.get('mother_id')}")
+    """Agent 4: Emergency escalation coordinator for critical health thresholds."""
+    print(f"[ALERT] Emergency trigger activated for Mother ID: {state.get('mother_id')}")
     return {
         "escalation_status": "EMERGENCY_ALERT_DISPATCHED",
         "risk_level": "CRITICAL"
     }
 
+def nutrition_agent_node(state: GraphState) -> Dict:
+    """Agent 5: Generates tailored dietary and environmental nutrition protocols."""
+    clinical_flags = state.get("clinical_flags", [])
+    env = state.get("planetary_intelligence")
+    weather_cond = "Heat" if (env and env.heat_index > 35) else "Clear"
+    
+    advice_list = generate_nutrition_advice.invoke({
+        "clinical_flags": clinical_flags,
+        "weather_condition": weather_cond
+    })
+    
+    current_advice = state.get("nutrition_advice", {})
+    current_advice.setdefault("Clinical Dietary Plan", []).extend(advice_list)
+    
+    return {"nutrition_advice": current_advice}
+
 def generate_guidance_node(state: GraphState) -> Dict:
+    """Agent 6: Final Synthesizer Agent incorporating doctor reviews/notes."""
     doctor_notes_str = f"\nDoctor Override/Approval Notes: {state.get('doctor_override_notes')}" if state.get("doctor_override_notes") else ""
     
     try:
         llm = get_llm_model(structured=True)
         prompt = f"""
         You are an expert AI Clinical Advisor synthesizing the final care plan.
-        Review the vitals, tools execution logs, and history:
-        {state["messages"]}
+        Review the findings from clinical, geospatial, and nutrition agents:
+        - Clinical Flags: {state.get('clinical_flags')}
+        - Environmental Flags: {state.get('environmental_flags')}
+        - Final Score: {state.get('final_risk_score')}
         {doctor_notes_str}
         
-        Provide the final structured output matching the GuidanceOutput schema. You MUST evaluate and set:
-        - clinical_risk_score (1.0 to 10.0)
-        - risk_level (LOW, MODERATE, HIGH, or CRITICAL)
-        - clinical_justification (citing exact temp and AQI analyzed)
-        - clinical_dietary_plan
-        - environmental_safety_protocols
-        - medication_monitoring
+        Provide the final structured output matching GuidanceOutput schema.
         """
         
         masked_prompt = prompt
@@ -366,58 +297,41 @@ def generate_guidance_node(state: GraphState) -> Dict:
             }
         }
     except Exception as e:
-        print(f"Generate guidance LLM invocation failed: {e}. Using rule-based fallback guidance.")
-        
-        final_score = state.get("final_risk_score", 1.0)
-        risk_level = state.get("risk_level", "LOW")
-        
-        justification = "System fallback activated. Vitals analyzed using deterministic clinical rules. "
-        if doctor_notes_str:
-            justification += f"Clinician observations: {state.get('doctor_override_notes')}."
-        else:
-            justification += "Standard clinical rules applied."
-            
+        print(f"Generate guidance synthesis failed ({e}). Preserving agent outputs.")
         return {
-            "final_risk_score": final_score,
-            "risk_level": risk_level,
-            "clinical_justification": justification,
-            "nutrition_advice": {
-                "Fallback Guidance": [
-                    "Maintain a balanced diet with plenty of seasonal vegetables and fruits.",
-                    "Continue standard prenatal supplements as prescribed."
-                ]
-            }
+            "final_risk_score": state.get("final_risk_score", 1.0),
+            "risk_level": state.get("risk_level", "LOW"),
+            "clinical_justification": state.get("clinical_justification", "Standard clinical rules applied.")
         }
 
-# Build State Graph
+# --- Build Multi-Agent State Graph ---
 builder = StateGraph(GraphState)
 
-builder.add_node("agent", agent_node)
-builder.add_node("tools", tool_node)
+# Add explicit Multi-Agent Nodes
+builder.add_node("clinical_agent", clinical_agent_node)
+builder.add_node("geospatial_agent", geospatial_agent_node)
 builder.add_node("evaluate_risk", evaluate_risk_node)
 builder.add_node("emergency_agent", emergency_agent_node)
+builder.add_node("nutrition_agent", nutrition_agent_node)
 builder.add_node("generate_guidance", generate_guidance_node)
 
-builder.add_edge(START, "agent")
+# Flow Execution Pipeline
+builder.add_edge(START, "clinical_agent")
+builder.add_edge("clinical_agent", "geospatial_agent")
+builder.add_edge("geospatial_agent", "evaluate_risk")
 
-builder.add_conditional_edges("agent", should_continue, {
-    "tools": "tools",
-    "evaluate_risk": "evaluate_risk"
-})
-builder.add_edge("tools", "agent")
-
-# Connect evaluate_risk to routing conditional edge
 builder.add_conditional_edges("evaluate_risk", route_risk_level, {
     "emergency_agent": "emergency_agent",
-    "generate_guidance": "generate_guidance"
+    "nutrition_agent": "nutrition_agent"
 })
 
-builder.add_edge("emergency_agent", "generate_guidance")
+builder.add_edge("emergency_agent", "nutrition_agent")
+builder.add_edge("nutrition_agent", "generate_guidance")
 builder.add_edge("generate_guidance", END)
 
 memory_checkpointer = MemorySaver()
 
-# Compile with persistent MemorySaver checkpointing and pause before generate_guidance
+# Compile graph with HITL checkpointing before generate_guidance
 matrukavach_graph = builder.compile(
     checkpointer=memory_checkpointer,
     interrupt_before=["generate_guidance"]

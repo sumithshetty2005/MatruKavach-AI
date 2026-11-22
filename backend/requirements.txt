@@ -25,3 +25,7 @@ redis==5.0.1
 # Optional for local fallback database file encryption (SQLCipher)
 # pysqlcipher3-binary
 ortools
+arize-phoenix
+openinference-instrumentation-langchain
+opentelemetry-sdk
+opentelemetry-exporter-otlp

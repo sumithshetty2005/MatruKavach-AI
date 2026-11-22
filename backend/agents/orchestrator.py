@@ -24,6 +24,8 @@ class MatruKavachOrchestrator:
         initial_state = {
             "mother_id": mother_id,
             "name": name,
+            "latitude": lat,
+            "longitude": lon,
             "clinical_vitals": ClinicalVitals(
                 systolic_bp=bp_sys,
                 diastolic_bp=bp_dia,
@@ -83,7 +85,7 @@ class MatruKavachOrchestrator:
             risk_level=current_values.get("risk_level", "LOW"),
             clinical_flags=current_values.get("clinical_flags", []),
             environmental_flags=current_values.get("environmental_flags", []),
-            nutrition_advice={},  # Left empty until doctor reviews and confirms guidance
+            nutrition_advice=current_values.get("nutrition_advice", {}),
             medication_reminders=[], 
             environmental_impact=current_values.get("environmental_impact", ""),
             clinical_justification=f"[PENDING CLINICIAN CONFIRMATION] {current_values.get('clinical_justification', 'Awaiting medical practitioner confirmation.')}",

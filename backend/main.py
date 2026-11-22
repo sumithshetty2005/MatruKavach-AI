@@ -1,6 +1,19 @@
 from dotenv import load_dotenv
 load_dotenv()
 
+import phoenix as px
+from phoenix.otel import register
+from openinference.instrumentation.langchain import LangChainInstrumentor
+
+# 1. Register Phoenix tracer provider targeting the collector
+tracer_provider = register(
+    project_name="default",
+    endpoint="http://localhost:6006/v1/traces",
+)
+
+# 2. Instrument all LangChain and LangGraph calls
+LangChainInstrumentor().instrument(tracer_provider=tracer_provider)
+
 from fastapi import FastAPI, Depends, HTTPException, File, UploadFile
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
