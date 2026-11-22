@@ -14,7 +14,21 @@ if database_url and "PLACEHOLDER" not in database_url:
     print("\n==================================================")
     print("DATABASE STATUS: Connecting to PostgreSQL (Neon/Supabase)...")
     print("==================================================\n")
-    engine = create_engine(database_url, echo=True)
+    try:
+        engine = create_engine(database_url, echo=True)
+    except Exception as e:
+        # If psycopg (v3) is requested in URL but missing, fall back to psycopg2
+        if "No module named 'psycopg'" in str(e) and "postgresql+psycopg://" in database_url:
+            print("DATABASE NOTICE: 'psycopg' (v3) driver not found. Falling back to 'psycopg2'...")
+            fallback_url = database_url.replace("postgresql+psycopg://", "postgresql+psycopg2://", 1)
+            engine = create_engine(fallback_url, echo=True)
+        # If psycopg2 is default/missing, attempt fallback to psycopg (v3)
+        elif ("psycopg2" in str(e) or "No module named" in str(e)) and (database_url.startswith("postgresql://") or "postgresql+psycopg2://" in database_url):
+            print("DATABASE NOTICE: Falling back to 'postgresql+psycopg://'...")
+            fallback_url = database_url.replace("postgresql+psycopg2://", "postgresql+psycopg://", 1) if "postgresql+psycopg2://" in database_url else database_url.replace("postgresql://", "postgresql+psycopg://", 1)
+            engine = create_engine(fallback_url, echo=True)
+        else:
+            raise e
 else:
     sqlite_file_name = "data/matrukavach.db"
     # Ensure data directory exists

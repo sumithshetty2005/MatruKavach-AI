@@ -15,6 +15,7 @@ uvicorn
 websockets
 simple-websocket
 cryptography
+psycopg[binary]
 psycopg2-binary
 numpy
 pymongo
