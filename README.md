@@ -1,10 +1,18 @@
+<div align="center">
+
 # MatruKavach AI
 
-**MatruKavach AI is an executive-grade maternal health-tech platform and multi-agent clinical decision-support system designed to reduce preventable maternal mortality across underserved rural populations. By uniting multilingual Indic voice intake, deterministic clinical risk stratification, real-time planetary meteorological compounding, and combinatorial emergency referral routing, the platform enables frontline health workers and clinicians to intervene before high-risk complications become fatal.**
+### Clinical-Grade Maternal Health Intelligence & Multi-Agent Operations Research Ecosystem
+
+**An autonomous clinical decision-support and emergency referral routing platform engineered to eliminate preventable maternal mortality across rural and underserved populations.**
 
 [![Live Platform](https://img.shields.io/badge/Live_Platform-matru--kavach--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://matru-kavach-ai.vercel.app)
 [![Core Technology Stack](https://img.shields.io/badge/Tech_Stack-Next.js_14_%7C_FastAPI_%7C_LangGraph_%7C_Sarvam_AI_%7C_OR--Tools-0052CC?style=for-the-badge)](https://github.com/sumithshetty2005/MatruKavach-AI)
-[![Observability Tracing](https://img.shields.io/badge/Observability-Arize_Phoenix_OTel-FF6B6B?style=for-the-badge)](http://localhost:6006)
+[![Observability Tracing](https://img.shields.io/badge/Observability-Arize_Phoenix_OTel-FF6B6B?style=for-the-badge&logo=opentelemetry&logoColor=white)](https://phoenix.arize.com/)
+
+[Problem & Thesis](#problem-statement--clinical-context) • [UI Showcase](#product-interface-showcase) • [High-Level Design (HLD)](#high-level-design-hld) • [Low-Level Design (LLD)](#low-level-design-lld) • [Mathematical Models](#clinical-decision-support--mathematical-formulations) • [Security & Privacy](#security-interoperability--clinical-privacy) • [Local Deployment](#local-environment-setup--deployment-guide)
+
+</div>
 
 > [!IMPORTANT]
 > **Clinical Decision-Support Scope & Diagnostic Disclaimer:** MatruKavach AI is engineered strictly as an auxiliary clinical decision-support system (CDSS) and emergency referral routing platform for Accredited Social Health Activist (ASHA) workers, auxiliary nurse midwives (ANMs), and medical officers. It performs deterministic risk stratification, longitudinal vital trend tracking, environmental exposure modeling, and visit schedule optimization. It does not issue autonomous medical diagnoses or prescribe therapeutic regimens without licensed clinician review and confirmation.
@@ -13,13 +21,13 @@
 
 ## Problem Statement & Clinical Context
 
-Maternal mortality remains one of the most preventable yet persistent public health crises across rural India. Despite nationwide institutional delivery initiatives such as Janani Suraksha Yojana (JSY), thousands of mothers succumb annually to acute obstetric complications. Clinical mortality reviews indicate that preventable deaths stem primarily from **three systemic bottlenecks**:
+Preventable maternal mortality remains an intractable public health challenge across rural and peri-urban India. Despite national institutional delivery initiatives such as Janani Suraksha Yojana (JSY), thousands of expectant mothers succumb annually to acute obstetric complications. Forensic public health audits isolate **three structural bottlenecks** across the continuum of care:
 
-1. **Delayed Detection of Longitudinal Deterioration**: Preeclampsia, severe gestational anemia, and gestational diabetes develop progressively. Rural check-ups are spaced weeks apart, and subtle physiological warning signs (e.g., incremental diastolic blood pressure rises or hemoglobin drops) go unobserved until they precipitate into catastrophic eclamptic seizures or hemorrhage.
-2. **Linguistic & Communication Disconnect**: Rural and peri-urban expectant mothers frequently speak regional Indic languages (Hindi, Marathi, Kannada, Telugu, Tamil, Bengali) and lack literacy or digital fluency. Traditional health portals require smartphone apps and manual text entry, creating an insurmountable communication barrier between mothers and frontline health networks.
-3. **Overburdened Frontline Health Infrastructure**: An individual ASHA worker oversees 1,000 to 1,500 community members with manual paper registries and unprioritized daily home-visit schedules. Without automated, risk-weighted spatial dispatching, frontline workers cannot dynamically prioritize an emergent preeclamptic patient over a stable routine visit.
+1. **Undetected Longitudinal Deterioration**: Preeclampsia, severe gestational anemia, and gestational diabetes develop progressively. In rural sub-centers, routine clinical visits occur weeks apart. Subtle physiological warning signs—such as incremental diastolic blood pressure drift or gradual hemoglobin depletion—go unobserved until they trigger eclamptic seizures, premature labor, or severe postpartum hemorrhage.
+2. **Linguistic, Literacy & Digital Exclusion**: Expectant mothers across Indian health blocks communicate in regional Indic languages (Hindi, Marathi, Kannada, Telugu, Tamil, Bengali). The majority cannot navigate complex smartphone portals or type written symptom descriptions. Frontline communication requires a zero-friction, voice-first medium accessible over basic mobile connectivity without mandatory app installations.
+3. **Cognitive Overload & Unprioritized Frontline Dispatch**: An individual ASHA worker manages 1,000 to 1,500 citizens with manual paper registers and unweighted visitation patterns. Without spatial operations research and algorithmic triage, health workers cannot dynamically route daily visits toward emergent, high-risk mothers over geographically adjacent stable routine checkups.
 
-> **Clinical Thesis:** The breakdown is not an absence of medical protocols — it is the absence of real-time, language-accessible, and context-aware information routing between the patient, the frontline health worker, and the supervising medical officer.
+> **Clinical Systems Thesis:** Reducing maternal mortality requires transforming passive health records into an active, event-driven loop—uniting voice-first Indic symptom intake, deterministic physiological safety guards, real-time planetary meteorological compounding, and combinatorial logistics optimization to guarantee that the highest-risk mother receives care first.
 
 ---
 
@@ -30,102 +38,358 @@ Maternal mortality remains one of the most preventable yet persistent public hea
     <td width="50%" align="center">
       <img src="docs/screenshots/landing-hero.png" alt="Public Maternal Health Gateway" />
       <br />
-      <em><b>Public Maternal Health Gateway</b><br />Localized multi-language landing portal connecting expectant mothers, ASHA frontline workers, and medical officers.</em>
+      <em><b>Public Maternal Health Gateway</b><br />Universal landing portal supporting 7-language Indic localization, institutional onboarding, and authenticated routing across ASHA, Doctor, and Administrative workspaces.</em>
     </td>
     <td width="50%" align="center">
       <img src="docs/screenshots/asha-maternal-dashboard.jpg" alt="ASHA Clinical Triage & Profile" />
       <br />
-      <em><b>ASHA Frontline Clinical Triage & Profile</b><br />Active maternal health tracking with historical risk assessments, EHR baseline parameters, and frontline consultation notes.</em>
+      <em><b>ASHA Frontline Clinical Triage & Profile</b><br />Active patient surveillance hub displaying historical risk ratings (1–10), longitudinal EHR baselines, vital trajectory logs, and frontline consultation journals.</em>
     </td>
   </tr>
   <tr>
     <td width="50%" align="center">
       <img src="docs/screenshots/doctor-consultation-qr.png" alt="Doctor Consultation & QR Referral Hub" />
       <br />
-      <em><b>Doctor Consultation Hub & Secure QR Share</b><br />Clinical vitals inspection, flagged pathologies, and time-limited 24-hr cryptographic JWT QR code generation for inter-facility transfers.</em>
+      <em><b>Doctor Consultation Hub & Secure QR Share</b><br />Clinician consultation suite featuring vital inspection, prescription authoring, and time-delimited (24h) cryptographic JWT QR code generation for secure inter-facility referrals.</em>
     </td>
     <td width="50%" align="center">
       <img src="docs/screenshots/admin-orchestrator.jpg" alt="Admin Multi-Agent Orchestrator" />
       <br />
-      <em><b>Admin Multi-Agent Orchestration Hub</b><br />Centralized system telemetry, ASHA shift visit monitoring, and dynamic population-level risk distribution analytics.</em>
+      <em><b>Admin Multi-Agent Orchestration Hub</b><br />System-wide operational command center tracking caseload distributions, ASHA shift progress, dynamic care-team allocations, and real-time risk stratification curves.</em>
     </td>
   </tr>
 </table>
 
 ---
 
-## Full-Stack System Architecture
+## High-Level Design (HLD)
 
-The MatruKavach AI platform is architected as an asynchronous, event-driven ecosystem comprising five interconnected tiers: Frontline Ingestion, Real-Time Orchestration, Multi-Agent Clinical Intelligence, Combinatorial Logistics Optimization, and Enterprise Persistence & Tracing.
+The MatruKavach AI ecosystem operates across five distributed architectural tiers: Frontline Ingestion Channels, Frontend Edge Tier, Application & Orchestration Tier, External AI & Standards Gateways, and Persistence & Observability Plane.
 
 ```mermaid
-flowchart TD
-    subgraph INGESTION["1. Frontline Ingestion & Multilingual Channels"]
+flowchart LR
+    %% High-Level Distributed Architecture
+    subgraph CHANNELS["1. Frontline Ingestion Channels"]
         direction TB
-        TG["Multilingual Telegram Bot<br/><i>(telegram_bot.py / telegram_poller.py)</i><br/>• 7 Indic Languages<br/>• Voice Notes (.oga) & Text Intake"]
-        WEB["Next.js 14 Role Portals<br/><i>(ASHA, Doctor & Admin Dashboards)</i><br/>• PWA / Service Worker (sw.js)<br/>• Guided Voice Assistant (Web Audio)"]
-        SARVAM["Sarvam AI Indic Speech & NLP Layer<br/>• saaras:v3 Speech-to-Text<br/>• sarvam-30b Clinical JSON Extractor<br/>• ffmpeg Transcoder (.oga → .wav)"]
+        TG["Multilingual Telegram Bot<br/><i>(telegram_bot.py / telegram_poller.py)</i><br/>Voice Notes (.oga) & 7 Indic Languages"]
+        PWA["ASHA Mobile PWA<br/><i>(/asha)</i><br/>Vitals Intake & Shift Routing"]
+        DOC["Doctor Consultation Hub<br/><i>(/doctor)</i><br/>EHR Review, Rx & QR Referral"]
+        ADM["Admin Orchestration Portal<br/><i>(/admin)</i><br/>Caseload Allocation & Telemetry"]
     end
 
-    subgraph GATEWAY["2. Orchestration & Real-Time Transport Layer"]
+    subgraph FRONTEND["2. Frontend Edge Tier (Next.js 14 on Vercel)"]
         direction TB
-        FASTAPI["FastAPI Orchestration Backend<br/><i>(main.py)</i><br/>• REST Endpoints (/assess, /dispatch, /ehr)<br/>• JWT HS256 & PBKDF2 RBAC"]
-        KEYWORD["Deterministic Emergency Rule Engine<br/>• Sub-2s Keyword Interceptor<br/>• Critical Alert Bypass"]
-        SOCKETIO["Socket.IO ASGI Event Engine<br/><i>(socket_instance.py)</i><br/>• Real-Time RED Alert Broadcast<br/>• Bi-directional Chat & Live Vitals Sync"]
+        NEXT["Next.js App Router<br/>React 18 & TypeScript"]
+        EDGE_AUTH["Edge Middleware<br/><i>(middleware.ts)</i><br/>JWT RBAC Verification"]
+        LANG_CTX["LanguageContext<br/>Client-Side Indic Localization"]
+        SW["Service Worker<br/><i>(sw.js)</i><br/>Network-First Asset Cache"]
     end
 
-    subgraph MULTIAGENT["3. LangGraph Clinical Multi-Agent Intelligence Engine"]
+    subgraph BACKEND["3. Application & AI Orchestration Tier (FastAPI)"]
         direction TB
-        CLIN_AGENT["Clinical Agent Node<br/><i>(assess_clinical_risk)</i><br/>• Scored Physiological Vitals<br/>• Threshold Flags (Preeclampsia, Anemia)"]
-        GEO_AGENT["Geospatial Agent Node<br/><i>(get_environmental_data)</i><br/>• Open-Meteo Weather & AQI APIs<br/>• Rothfusz Heat Index Regression"]
-        EVAL_NODE["Risk Evaluation & Synthesis Node<br/>• Longitudinal FHIR Baseline Drift Analysis<br/>• Multi-Tier LLM Gateway<br/>  <i>(Groq 120b → Qwen 27b → Gemini 2.5)</i><br/>• Deterministic Local Rule Fallback"]
-        COND_ROUTE{"Risk Score & Flag Router<br/><i>(route_risk_level)</i>"}
-        EMERG_AGENT["Emergency Agent Node<br/>• Critical Escalation Flagging<br/>• High-Priority Hospital Handoff"]
-        NUTRI_AGENT["Nutrition & Safety Agent Node<br/><i>(generate_nutrition_advice)</i><br/>• Clinical Dietary & Heatwave Protocols"]
-        HITL_NODE["HITL Checkpoint & Guidance Node<br/>• MemorySaver State Checkpointer<br/>• Clinician Review & Override Pause<br/>• Final Structured Guidance Synthesis"]
+        FASTAPI["FastAPI ASGI Core<br/><i>(main.py)</i><br/>REST Endpoints & Validation"]
+        SIO["Socket.IO ASGI Server<br/><i>(socket_instance.py)</i><br/>Sub-Second RED Alerts & Chat"]
+        FAST_PATH["Deterministic Fast-Path<br/>Keyword Interceptor<br/><i>Sub-2s Direct Alert Bypass</i>"]
+        QUEUE["Resilient Queue Engine<br/><i>(queue_engine.py)</i><br/>Redis / EmbeddedQueueRegistry"]
+        LANGGRAPH["LangGraph Multi-Agent Engine<br/><i>(agents/graph.py)</i><br/>StateGraph ReAct Loop & MemorySaver"]
+        ORTOOLS["Google OR-Tools VRP Solver<br/><i>(routers/dispatch.py)</i><br/>Urgency-Weighted Dispatching"]
     end
 
-    subgraph ROUTING["4. Combinatorial Optimization & Referral Dispatch"]
+    subgraph EXTERNAL["4. External AI & Standards Gateways"]
         direction TB
-        ORTOOLS["Google OR-Tools VRP Solver<br/><i>(dispatch.py)</i><br/>• Haversine Distance (× 1.3 Curvature Factor)<br/>• Soft-Priority Clinical Urgency Penalties<br/>• Travel Mode Selection (Walking vs. Scooter)<br/>• Turn-by-Turn Google Maps Deep Links"]
+        SARVAM["Sarvam AI Platform<br/>• saaras:v3 Speech-to-Text<br/>• sarvam-30b Entity Extraction"]
+        LLM_GW["Multi-Tier LLM Gateway<br/>1. Groq GPT-OSS-120b<br/>2. Groq Qwen3.6-27b<br/>3. Google Gemini 2.5 Flash"]
+        METEO["Open-Meteo & Nominatim<br/>Coordinate Weather, AQI & Geocoding"]
+        FHIR_API["HL7 FHIR Interoperability<br/>MockFHIRProvider (LOINC)"]
     end
 
-    subgraph DATA_OBS["5. Persistence, Interoperability & Observability"]
+    subgraph PERSISTENCE["5. Persistence & Observability Plane"]
         direction TB
-        DB[("Neon Cloud PostgreSQL<br/><i>(AWS EBS AES-256 + SSL/TLS)</i><br/>Local Dev Fallback: SQLite + SQLCipher")]
-        EHR["HL7 FHIR Interoperability Client<br/>• MockFHIRProvider (LOINC 85354-9, 718-7)<br/>• Longitudinal Trend Baseline Store"]
-        PHOENIX["Arize Phoenix Observability<br/>• OpenInference OpenTelemetry Instrumentation<br/>• Multi-Agent Span, Latency & Token Tracing<br/><i>(http://localhost:6006)</i>"]
-        QUEUE["Resilient Event Queue<br/>• EmbeddedQueueRegistry / Redis<br/>• Exponential Backoff Offline Sync"]
+        NEON[("Neon Cloud PostgreSQL<br/>Serverless SQLModel<br/>AWS EBS AES-256 + SSL/TLS")]
+        SQLCIPHER[("SQLite Edge Fallback<br/>SQLCipher AES-256")]
+        PHOENIX["Arize Phoenix OTel<br/>OpenInference LangChain Collector<br/>Multi-Agent Distributed Tracing"]
     end
 
-    TG -->|Voice Audio Stream| SARVAM
-    SARVAM -->|Transcribed Text| TG
-    TG -->|Inbound Webhook / Polled Update| FASTAPI
-    WEB -->|REST Requests & Socket Listeners| FASTAPI
-    FASTAPI --> KEYWORD
-    KEYWORD -->|Critical Emergency Detected| SOCKETIO
-    KEYWORD -->|Routine Triage Pipeline| CLIN_AGENT
-
-    CLIN_AGENT --> GEO_AGENT
-    GEO_AGENT --> EVAL_NODE
-    EVAL_NODE --> COND_ROUTE
-    COND_ROUTE -->|Score ≥ 7.0 or Severe Preeclampsia| EMERG_AGENT
-    COND_ROUTE -->|Score < 7.0| NUTRI_AGENT
-    EMERG_AGENT --> NUTRI_AGENT
-    NUTRI_AGENT --> HITL_NODE
-
-    HITL_NODE --> FASTAPI
-    FASTAPI --> SOCKETIO
-    SOCKETIO -->|Live WebSocket Events| WEB
-    FASTAPI -->|Prescriptions & Advisory Messages| TG
-    FASTAPI --> ORTOOLS
-    ORTOOLS -->|Optimized Shift Schedule| WEB
-
-    FASTAPI --> DB
-    FASTAPI --> EHR
+    TG -->|Audio & Webhook| FASTAPI
+    PWA & DOC & ADM --> NEXT
+    NEXT --> EDGE_AUTH
+    EDGE_AUTH --> FASTAPI
+    FASTAPI --> SIO
+    FASTAPI --> FAST_PATH
+    FAST_PATH -->|Emergency Detected| SIO
+    FAST_PATH -->|Standard Ingestion| LANGGRAPH
     FASTAPI --> QUEUE
-    MULTIAGENT -.->|OTel Spans & Evals| PHOENIX
+    FASTAPI --> ORTOOLS
+
+    TG -.->|Audio Transcode| SARVAM
+    FASTAPI -.->|Voice Form Parsing| SARVAM
+    LANGGRAPH -.->|Environmental Query| METEO
+    LANGGRAPH -.->|Structured Reasoning| LLM_GW
+    FASTAPI -.->|Longitudinal Sync| FHIR_API
+
+    LANGGRAPH -.->|OpenTelemetry Spans| PHOENIX
+    FASTAPI --> NEON
+    FASTAPI -.->|Local Edge Fallback| SQLCIPHER
+    SIO -->|Real-Time Push| PWA & DOC
 ```
+
+### Core Architectural Decisions (ADRs)
+
+1. **Dual-Path Architecture (Fast-Path Deterministic Guard vs. Slow-Path Agentic ReAct Loop)**: Acute obstetric crises (e.g., active hemorrhage, rupture of membranes, severe preeclamptic headache) cannot tolerate LLM inference latencies or stochastic non-determinism. Inbound payloads are audited by a sub-2-second deterministic keyword interceptor. If positive, the system bypasses AI computation entirely and broadcasts immediate `RED` priority alerts with audible alarms across all connected dashboards via Socket.IO. Progressive, non-acute vitals route into the multi-agent LangGraph pipeline for comprehensive clinical reasoning.
+2. **Three-Tier Dynamic LLM Fallback Gateway**: Real-world rural healthcare cannot depend on single-vendor uptime. The inference gateway executes structured Pydantic schema generation (`GuidanceOutput`) targeting Groq `openai/gpt-oss-120b` for high-throughput reasoning, automatically failing over to Groq `qwen/qwen3.6-27b`, and subsequently to Google `gemini-2.5-flash`. If all cloud providers fail, an in-process deterministic clinical rule engine scores the vitals, applies environmental multipliers, and outputs structured flags without interruption.
+3. **Human-in-the-Loop (HITL) Checkpoint Safety Boundary**: Artificial intelligence must never dispense unreviewed therapeutic prescriptions in clinical healthcare. The LangGraph multi-agent graph compiles with `MemorySaver` checkpointing, explicitly pausing execution via `interrupt_before=["generate_guidance"]`. The system persists intermediate findings labeled `[PENDING CLINICIAN CONFIRMATION]`. Only when a licensed medical officer reviews the case and submits consultation notes does the thread resume to produce the final patient care plan.
+4. **Zero-PII LLM Context Isolation**: Patient privacy is enforced by isolating identity at the API perimeter. Patient phone numbers, full names, and Telegram identifiers never enter the LLM context window. Prompts substitute identity with pseudonymized database IDs and mask clinical references as `[PATIENT_ANONYMOUS]`.
+
+---
+
+## Low-Level Design (LLD)
+
+### 1. LangGraph Multi-Agent State Machine
+
+The multi-agent clinical risk engine is modeled as a cyclic state machine in `backend/agents/graph.py`, managing shared state (`GraphState`) through specialized nodes and conditional edges:
+
+```mermaid
+stateDiagram-v2
+    [*] --> clinical_agent: VitalsInput Ingestion
+    
+    state "Clinical Agent (clinical_agent_node)" as clinical_agent {
+        direction TB
+        Eval_BP: Evaluate Systolic & Diastolic BP
+        Eval_Hb: Evaluate Hemoglobin (Anemia)
+        Eval_Glucose: Evaluate Random Blood Glucose
+        Eval_BP --> Eval_Hb
+        Eval_Hb --> Eval_Glucose
+    }
+    
+    clinical_agent --> geospatial_agent: clinical_score & clinical_flags
+    
+    state "Geospatial Agent (geospatial_agent_node)" as geospatial_agent {
+        direction TB
+        Fetch_Meteo: Fetch Temperature & Humidity
+        Compute_HI: Calculate Rothfusz Heat Index
+        Fetch_AQI: Fetch Ambient PM2.5 & PM10
+        Fetch_Meteo --> Compute_HI
+        Compute_HI --> Fetch_AQI
+    }
+    
+    geospatial_agent --> evaluate_risk: planetary_intelligence & flags
+    
+    state "Risk Evaluation Node (evaluate_risk_node)" as evaluate_risk {
+        direction TB
+        EHR_Drift: Cross-Reference Longitudinal FHIR Baselines
+        LLM_Synthesis: Multi-Tier Structured Inference
+        Rule_Fallback: Local Deterministic Rule Fallback
+        EHR_Drift --> LLM_Synthesis
+        LLM_Synthesis --> Rule_Fallback: On Rate Limit / Connectivity Fault
+    }
+    
+    state route_risk_level <<choice>>
+    evaluate_risk --> route_risk_level: Evaluate final_risk_score & flags
+    
+    route_risk_level --> emergency_agent: Score >= 7.0 OR Severe Preeclampsia
+    route_risk_level --> nutrition_agent: Score < 7.0 (Non-Critical Triage)
+    
+    state "Emergency Agent (emergency_agent_node)" as emergency_agent {
+        Set_Status: escalation_status = EMERGENCY_ALERT_DISPATCHED
+        Set_Critical: risk_level = CRITICAL
+        Set_Status --> Set_Critical
+    }
+    
+    emergency_agent --> nutrition_agent
+    
+    state "Nutrition Agent (nutrition_agent_node)" as nutrition_agent {
+        Dietary_Plan: Generate Maternal Dietary Recommendations
+        Heat_Safety: Generate Extreme Heatwave Hydration Protocols
+        Dietary_Plan --> Heat_Safety
+    }
+    
+    nutrition_agent --> HITL_Interrupt: MemorySaver State Checkpoint
+    
+    state "Human-in-the-Loop Safety Boundary" as HITL_Interrupt {
+        direction TB
+        Hold_Execution: LangGraph Pauses (interrupt_before)
+        Clinician_Review: Doctor Submits Approval / Override Notes
+        Hold_Execution --> Clinician_Review
+    }
+    
+    HITL_Interrupt --> generate_guidance: handle_doctor_action() Resumes Thread
+    
+    state "Guidance Synthesis Node (generate_guidance_node)" as generate_guidance {
+        Synthesize: Merge Clinical Findings & Doctor Rx
+        Mask_PII: Enforce [PATIENT_ANONYMOUS] Privacy
+        Synthesize --> Mask_PII
+    }
+    
+    generate_guidance --> [*]: Emit Final RiskAssessment Record
+```
+
+---
+
+### 2. Database Entity-Relationship Diagram (ERD)
+
+The data model is implemented via `SQLModel` (combining SQLAlchemy 2.0 and Pydantic) in `backend/models.py`, mapping maternal health records, shift logistics, consultations, and audit trails:
+
+```mermaid
+erDiagram
+    DOCTOR ||--o{ MOTHER_PROFILE : "assigned_doctor"
+    ASHA_WORKER ||--o{ MOTHER_PROFILE : "assigned_asha"
+    ASHA_WORKER ||--o{ SHIFT_SCHEDULE : "undertakes"
+    MOTHER_PROFILE ||--o{ SHIFT_SCHEDULE : "receives"
+    MOTHER_PROFILE ||--o{ ASSESSMENT_DATA : "records"
+    MOTHER_PROFILE ||--o{ RISK_ASSESSMENT : "evaluates"
+    MOTHER_PROFILE ||--o{ CHAT_MESSAGE : "sends_receives"
+    MOTHER_PROFILE ||--o{ CONSULTATION : "participates_in"
+    MOTHER_PROFILE ||--o{ DOCUMENT : "owns"
+    ASSESSMENT_DATA ||--|| RISK_ASSESSMENT : "generates"
+
+    DOCTOR {
+        string id PK
+        string name
+        string phone
+        string specialization
+    }
+
+    ASHA_WORKER {
+        string id PK
+        string name
+        string phone
+        string location
+        float latitude
+        float longitude
+    }
+
+    MOTHER_PROFILE {
+        string id PK
+        string telegram_id
+        string name
+        string location
+        string preferred_lang
+        int age
+        int gestational_age_weeks
+        string phone
+        float latitude
+        float longitude
+        float historical_hb
+        string historical_bp
+        string assigned_doctor_id FK
+        string assigned_asha_id FK
+    }
+
+    ASSESSMENT_DATA {
+        int id PK
+        string mother_id FK
+        int systolic_bp
+        int diastolic_bp
+        float weight_kg
+        float hemoglobin
+        int glucose
+        int heart_rate
+        datetime timestamp
+    }
+
+    RISK_ASSESSMENT {
+        int id PK
+        int assessment_data_id FK
+        string mother_id FK
+        float overall_risk_score
+        string risk_level
+        string clinical_flags
+        string environmental_flags
+        string nutrition_advice
+        string medication_reminders
+        string environmental_impact
+        string clinical_justification
+        string asha_consultation_note
+        datetime timestamp
+    }
+
+    CHAT_MESSAGE {
+        int id PK
+        string mother_id FK
+        string sender
+        string raw_text
+        string translated_text
+        boolean is_voice
+        string priority
+        datetime timestamp
+    }
+
+    CONSULTATION {
+        int id PK
+        string mother_id FK
+        int systolic_bp
+        int diastolic_bp
+        float weight_kg
+        int heart_rate
+        string health_status
+        string observations
+        string nutrition_plan
+        string medication_plan
+        datetime next_consultation_date
+        datetime created_at
+    }
+
+    DOCUMENT {
+        int id PK
+        string mother_id FK
+        string file_name
+        string file_path
+        string document_type
+        datetime uploaded_at
+    }
+
+    SHIFT_SCHEDULE {
+        int id PK
+        string asha_worker_id FK
+        string mother_id FK
+        int visit_sequence
+        datetime scheduled_date
+        string status
+        string google_maps_link
+        string travel_mode
+        float distance_km
+        int estimated_service_time_mins
+    }
+
+    USER {
+        int id PK
+        string username UK
+        string password_hash
+        string role
+        string associated_id
+    }
+```
+
+---
+
+### 3. Component & API Contract Matrix
+
+| Repository File | Primary Class / Function | Method & Route | Responsibility & Behavioral Contract |
+| :--- | :--- | :--- | :--- |
+| `backend/main.py` | `assess_risk()` | `POST /assess` | Ingests `VitalsInput`, coordinates LangGraph evaluation via `orchestrator.assess_mother()`, persists `AssessmentData` and `RiskAssessment` records. |
+| `backend/main.py` | `create_consultation()` | `POST /mother/{id}/consultations` | Clinician prescription authoring; auto-approves pending risk assessments with consultation data. |
+| `backend/main.py` | `get_admin_stats()` | `GET /analytics/admin-stats` | Aggregates database counts, ASHA visit progress (`COMPLETED`, `IN_PROGRESS`, `PENDING`), risk distributions, and worker caseloads. |
+| `backend/agents/graph.py` | `matrukavach_graph` | Compiled `StateGraph` | Multi-agent execution loop with `MemorySaver` checkpointer interrupted before `generate_guidance`. |
+| `backend/agents/graph.py` | `get_llm_model()` | Internal Function | Manages 3-tier LLM gateway (`Groq 120b` $\to$ `Qwen 27b` $\to$ `Gemini 2.5`) with structured Pydantic output validation. |
+| `backend/agents/orchestrator.py` | `MatruKavachOrchestrator` | `assess_mother()` | Clears checkpointer thread state, initiates fresh graph traversal, returns intermediate pending risk payload. |
+| `backend/agents/orchestrator.py` | `handle_doctor_action()` | Internal Async Function | Injects doctor override notes into thread state and resumes graph execution to compile final guidance. |
+| `backend/agents/clinical.py` | `assess_clinical_risk()` | LangChain Tool | Scored evaluation of blood pressure, hemoglobin, glucose, and weight against clinical thresholds. |
+| `backend/agents/geospatial.py` | `get_environmental_data()` | LangChain Tool | Interrogates Open-Meteo APIs for real-time temperature, humidity, and $\text{PM}_{2.5}$; computes Rothfusz Heat Index. |
+| `backend/agents/nutrition.py` | `generate_nutrition_advice()` | LangChain Tool | Context-aware nutrition synthesis (iron, potassium, low-GI) and extreme heatwave hydration protocols. |
+| `backend/routers/dispatch.py` | `optimize_schedule()` | `POST /dispatch/optimize-schedule` | Solves Vehicle Routing Problem (VRP) via Google OR-Tools using distance matrix and soft-priority clinical penalties. |
+| `backend/routers/dispatch.py` | `sync_offline_routes()` | `POST /dispatch/sync` | Batched reconciliation of offline visit status edits gathered in low-connectivity rural zones. |
+| `backend/routers/voice.py` | `process_voice_form()` | `POST /voice/process` | Two-stage voice intake: converts audio via Sarvam `saaras:v3` STT, extracts schema JSON via `sarvam-30b` LLM. |
+| `backend/routers/share.py` | `generate_share_token()` | `GET /share/mother/{id}/token` | Generates 24-hour cryptographically signed HS256 JWT tokens for inter-facility QR clinical record sharing. |
+| `backend/routers/auth.py` | `login()` | `POST /auth/token` | Authenticates users against PBKDF2-HMAC-SHA256 password hashes; issues 24-hour role-encoded JWTs. |
+| `backend/routers/ehr_sync.py` | `sync_ehr_data()` | `POST /api/ehr/sync/{id}` | Queries `MockFHIRProvider` for HL7 FHIR bundles (LOINC `85354-9`, `718-7`) and updates baseline parameters. |
+| `backend/services/ehr_client.py` | `MockFHIRProvider` | `get_patient_data()` | Emits authentic HL7 FHIR Observation JSON bundles containing systolic/diastolic BP and hemoglobin. |
+| `backend/routers/queue_engine.py` | `queue_assess_vitals()` | `POST /api/v1/network-gateway/assess` | Asynchronous vitals buffer writing via Redis `RPUSH` or in-memory `EmbeddedQueueRegistry`. |
+| `backend/routers/telegram_bot.py` | `telegram_webhook()` | `POST /telegram/webhook` | Webhook intake managing 7-language localization, `.oga` $\to$ `.wav` audio conversion, and keyword audits. |
+| `frontend/middleware.ts` | `middleware()` | Next.js Edge Middleware | Decodes JWT cookie payload at the edge to enforce role boundaries for `/admin`, `/doctor`, and `/asha`. |
+
+---
+
+### 4. End-to-End Triage & Referral Sequence Diagram
 
 <details>
 <summary><b>View Detailed Clinical Triage & Referral Execution Flow</b></summary>
@@ -133,53 +397,53 @@ flowchart TD
 ```mermaid
 sequenceDiagram
     autonumber
-    actor Mother as Pregnant Mother (Telegram)
-    actor ASHA as ASHA Worker (PWA / Mobile)
+    actor Mother as Expectant Mother (Telegram)
+    actor ASHA as ASHA Worker (Mobile PWA)
     participant Channel as Ingestion Gateway (Telegram / Next.js)
     participant Sarvam as Sarvam AI (saaras:v3 / sarvam-30b)
     participant FastAPI as FastAPI Backend (main.py)
-    participant KeywordEngine as Deterministic Keyword Interceptor
+    participant KeywordGuard as Deterministic Keyword Interceptor
     participant LangGraph as LangGraph Multi-Agent Engine
     participant Meteo as Open-Meteo & Nominatim APIs
     actor Doctor as Medical Officer (Doctor Portal)
     participant ORTools as Google OR-Tools VRP Solver
-    participant Database as Neon PostgreSQL / SQLite
+    participant Database as Neon PostgreSQL / SQLCipher
     participant Phoenix as Arize Phoenix Tracing
 
-    alt Patient Initiates Contact via Telegram Voice Note
-        Mother->>Channel: Sends Voice Note (.oga format in regional language)
-        Channel->>Sarvam: Stream audio for conversion (.oga → .wav) and saaras:v3 STT
-        Sarvam-->>Channel: Return raw Indian language transcript
+    alt Mother Reports Symptoms via Telegram Voice Note
+        Mother->>Channel: Submits regional voice note (.oga format)
+        Channel->>Sarvam: Transcode (.oga → .wav) & transcribe via saaras:v3
+        Sarvam-->>Channel: Return raw Indic language transcript
         Channel->>FastAPI: Ingest transcript with linked Maternity ID
-    else Frontline Worker Submits Physical Vitals
-        ASHA->>FastAPI: Submit maternal vitals (BP, Hb, Glucose, Weight, Gestational Age)
+    else Frontline Worker Enters Clinical Vitals
+        ASHA->>FastAPI: Submit vitals (BP, Hb, Glucose, Weight, Gestational Age)
     end
 
-    FastAPI->>KeywordEngine: Audit inbound payload against critical obstetric keywords
+    FastAPI->>KeywordGuard: Audit inbound payload against acute obstetric terms
     alt Emergency Keyword Detected ("bleeding", "water broke", "severe pain", "chakkar")
-        KeywordEngine-->>FastAPI: Trigger Immediate Emergency Event (< 2s)
-        FastAPI-->>ASHA: Broadcast Socket.IO RED Alert & Audible Alarm
-        FastAPI-->>Doctor: Broadcast Socket.IO RED Alert on Clinical Portal
+        KeywordGuard-->>FastAPI: Immediate Emergency Bypass (< 2s)
+        FastAPI-->>ASHA: Broadcast Socket.IO RED Alert & Audible Siren
+        FastAPI-->>Doctor: Broadcast Socket.IO RED Alert to Clinical Hub
     else Routine / Progressive Clinical Triage
-        FastAPI->>LangGraph: Initialize GraphState & ReAct Execution Thread
-        LangGraph->>Phoenix: Register OpenTelemetry trace spans
+        FastAPI->>LangGraph: Initialize GraphState on Thread ID (mother_id)
+        LangGraph->>Phoenix: Emit OpenTelemetry execution spans
         
-        LangGraph->>LangGraph: clinical_agent: Score 6 vitals against clinical thresholds
-        LangGraph->>Meteo: geospatial_agent: Fetch live Temperature, Relative Humidity, PM2.5 AQI
+        LangGraph->>LangGraph: clinical_agent: Score vitals against clinical thresholds
+        LangGraph->>Meteo: geospatial_agent: Fetch live Temperature, Humidity, PM2.5
         Meteo-->>LangGraph: Return readings & Rothfusz Heat Index calculation
         
-        LangGraph->>LangGraph: evaluate_risk: Multi-tier LLM evaluation (Groq 120b → Qwen → Gemini)
+        LangGraph->>LangGraph: evaluate_risk: Multi-tier structured LLM inference
         
-        opt High Risk or Preeclampsia Detected (Score ≥ 7.0)
-            LangGraph->>LangGraph: emergency_agent: Flag high-priority emergency handoff
+        opt Severe Complication Detected (Score ≥ 7.0 or Preeclampsia)
+            LangGraph->>LangGraph: emergency_agent: Flag high-priority hospital handoff
         end
         
-        LangGraph->>LangGraph: nutrition_agent: Compile clinical dietary & heatwave guidance
+        LangGraph->>LangGraph: nutrition_agent: Compile dietary & heatwave guidance
         
-        Note over LangGraph,Doctor: HITL Checkpoint: LangGraph interrupts before generate_guidance
-        LangGraph-->>FastAPI: Save intermediate state with [PENDING CLINICIAN CONFIRMATION]
-        FastAPI-->>Doctor: Display pending assessment on Doctor Consultation Hub
-        Doctor->>FastAPI: Approve assessment or input clinical override notes & Rx
+        Note over LangGraph,Doctor: HITL Boundary: LangGraph interrupts before generate_guidance
+        LangGraph-->>FastAPI: Persist intermediate state [PENDING CLINICIAN CONFIRMATION]
+        FastAPI-->>Doctor: Present pending assessment on Doctor Consultation Hub
+        Doctor->>FastAPI: Confirm assessment or enter clinical override notes & Rx
         FastAPI->>LangGraph: Resume execution with clinician override payload
         
         LangGraph->>LangGraph: generate_guidance: Synthesize finalized structured care plan
@@ -187,13 +451,13 @@ sequenceDiagram
     end
 
     FastAPI->>Database: Persist AssessmentData, RiskAssessment & Consultation records
-    FastAPI-->>Mother: Transmit localized reassurance / doctor Rx in native tongue via Telegram
+    FastAPI-->>Mother: Push localized reassurance & doctor advice in native tongue via Telegram
     FastAPI-->>ASHA: Push updated risk card via Socket.IO WebSocket
 
-    opt Daily Shift Dispatch Optimization Requested
+    opt Daily Shift Schedule Optimization
         ASHA->>FastAPI: Request Optimized Visit Schedule (/dispatch/optimize-schedule)
-        FastAPI->>ORTools: Formulate VRP: Distance Matrix + Clinical Urgency Soft Constraints
-        ORTools-->>FastAPI: Compute optimal visit sequence, travel modes (walk/scooter) & durations
+        FastAPI->>ORTools: Formulate VRP: Distance Matrix + Clinical Urgency Penalties
+        ORTools-->>FastAPI: Compute optimal visit sequence, transit modes & service times
         FastAPI->>Database: Persist ShiftSchedule records
         FastAPI-->>ASHA: Render interactive route timeline with Google Maps navigation links
     end
@@ -203,32 +467,12 @@ sequenceDiagram
 
 ---
 
-## Multi-Agent & Deterministic Triage Capabilities
-
-MatruKavach AI decomposes maternal healthcare management into dedicated autonomous modules, pairing deterministic rule engines for life-safety with multi-agent LLM reasoning for nuanced clinical guidance:
-
-| System Module / Agent | Core Responsibility | Structured Output & Clinical Artifacts |
-| :--- | :--- | :--- |
-| **Deterministic Emergency Interceptor** | Audits all inbound Telegram text and transcripts against acute obstetric emergency keywords (`bleeding`, `khoon`, `water broke`, `contractions`, `severe pain`, `chakkar`). Bypasses AI reasoning entirely. | Sub-2-second priority `RED` alert broadcast via Socket.IO to ASHA and Doctor portals, activating browser audio alarms and popup modals. |
-| **Clinical Risk Stratification Agent** (`assess_clinical_risk`) | Evaluates 6 primary physiological parameters (systolic/diastolic blood pressure, hemoglobin, random blood glucose, weight, gestational age) against clinical guidelines. | Normalized baseline score (1.0–10.0), flag tags (`Hypertension Level 1`, `Severe Hypertension / Preeclampsia Risk`, `Severe Anemia`, `Gestational Diabetes`). |
-| **Geospatial & Planetary Agent** (`get_environmental_data`) | Reverse-geocodes patient GPS coordinates via OpenStreetMap Nominatim and queries Open-Meteo APIs for real-time ambient temperature, humidity, and $\text{PM}_{2.5}$ / $\text{PM}_{10}$ air quality. | Rothfusz Heat Index ($^\circ\text{C}$), particulate exposure metrics, environmental flags (`Elevated Heat Index`, `High Ambient AQI/PM2.5`), and environmental impact narrative. |
-| **Longitudinal EHR Drift Analyzer** (`BaseEHRProvider`) | Synchronizes historical patient observations via HL7 FHIR JSON bundles (LOINC `85354-9` for Blood Pressure, LOINC `718-7` for Hemoglobin) to detect physiological deterioration. | Trend deterioration warnings (flagging $\Delta\text{Hb} \le -1.5\text{ g/dL}$ drops or $\Delta\text{BP} \ge +20\text{ mmHg}$ surges), injecting trend risk penalties into the clinical score. |
-| **Multi-Tier LLM Risk Evaluator** (`evaluate_risk_node`) | Synthesizes physiological anomalies, planetary compounding factors, and EHR trends using a resilient multi-tier LLM gateway with structured Pydantic schema validation. | `GuidanceOutput` containing `clinical_risk_score` (1.0–10.0), `risk_level` (`LOW`, `MODERATE`, `HIGH`, `CRITICAL`), and `clinical_justification`. |
-| **Emergency Escalation Agent** (`emergency_agent_node`) | Activates when risk score exceeds 7.0 or severe hypertension/preeclampsia flags appear. Prepares referral handoffs for Primary Health Centres (PHCs) or District Hospitals. | `escalation_status: "EMERGENCY_ALERT_DISPATCHED"`, institutional referral flag, and high-priority WebSocket dispatch. |
-| **Nutrition & Contextual Safety Agent** (`generate_nutrition_guidance`) | Cross-references clinical pathologies with environmental stressors to produce culturally accessible, context-aware dietary and safety recommendations. | Categorized guidance: `Clinical Dietary Plan` (iron/potassium/low-GI protocols), `Environmental Safety Protocols` (heat hydration, indoor air protection), and `Medication & Monitoring`. |
-| **HITL Checkpointer & Synthesizer** (`generate_guidance_node`) | Enforces clinician oversight using LangGraph `MemorySaver`. Pauses execution prior to guidance emission until a medical officer confirms or overrides recommendations. | Final approved clinical care plan incorporating doctor prescription notes, verified risk classifications, and patient-ready advisories. |
-| **Indic Voice & Translation Gateway** (`voice.py` / `telegram_bot.py`) | Ingests spoken audio from Telegram voice notes and browser microphones. Transcribes Indic audio via Sarvam AI `saaras:v3`, parses structured JSON via `sarvam-30b`, and handles bidirectional translation across 7 Indic languages. | Minified JSON clinical intake structures from speech; bidirectional translation between regional tongues and English clinical notes. |
-| **Emergency Referral Routing Engine** (`dispatch.py`) | Solves the Vehicle Routing Problem (VRP) across assigned patients using Google OR-Tools, balancing physical road distances against clinical urgency scores. | Ordered visit sequence, assigned transit mode (`walking` $\le 1.5\text{ km}$ vs. `two-wheeler` $> 1.5\text{ km}$), estimated service durations (15m routine vs. 90m critical), and Google Maps deep links. |
-| **Observability & Trace Evaluation** (`main.py`) | Instruments all LangChain and LangGraph agent invocations via OpenInference and OpenTelemetry, exporting execution traces to Arize Phoenix. | Live distributed tracing dashboard at `http://localhost:6006` monitoring step-by-step agent execution, LLM latency, token consumption, and retrieval payloads. |
-
----
-
 ## Clinical Decision-Support & Mathematical Formulations
 
-To ensure objective triage and logistics efficiency, MatruKavach AI implements four deterministic mathematical models across its pipeline:
+MatruKavach AI enforces objective risk stratification and logistics routing using four deterministic mathematical formulations:
 
 ### 1. Road-Curvature Adjusted Haversine Distance ($D_{\text{adj}}$)
-Physical distances between the frontline worker's base depot $(\phi_1, \lambda_1)$ and maternal residences $(\phi_2, \lambda_2)$ are calculated using the Haversine formula, scaled by an empirical terrain winding coefficient ($1.3$) to reflect rural road geometry:
+Physical distance between the frontline worker's base depot $(\phi_1, \lambda_1)$ and maternal residences $(\phi_2, \lambda_2)$ is computed using the Great-Circle Haversine formula, scaled by an empirical terrain winding coefficient ($1.3$) to reflect rural road geometry:
 
 $$D = 2R \arcsin\left(\sqrt{\sin^2\left(\frac{\Delta\phi}{2}\right) + \cos(\phi_1)\cos(\phi_2)\sin^2\left(\frac{\Delta\lambda}{2}\right)}\right)$$
 
@@ -236,18 +480,18 @@ $$D_{\text{adj}} = D \times 1.3$$
 
 where $R = 6371\text{ km}$, $\Delta\phi = \phi_2 - \phi_1$, and $\Delta\lambda = \lambda_2 - \lambda_1$.
 
-### 2. Google OR-Tools VRP Soft-Priority Transit Cost ($C(i, j)$)
-The Vehicle Routing Problem (VRP) solver optimizes visit ordering by minimizing total route expenditure. The cost function balances physical transit meters against clinical urgency using soft-priority penalties:
+### 2. Google OR-Tools VRP Urgency-Weighted Arc Cost ($C(i, j)$)
+The Vehicle Routing Problem (VRP) solver minimizes total route traversal cost while enforcing soft-priority clinical constraints. The transit cost callback balances travel meters against patient urgency:
 
 $$C(i, j) = D_{\text{meters}}(i, j) + \left(10.0 - S_{\text{risk}}(j)\right) \times P_{\text{detour}}$$
 
 where:
 - $D_{\text{meters}}(i, j) = \lfloor D_{\text{adj}}(i, j) \times 1000 \rfloor$ represents physical road distance in meters.
 - $S_{\text{risk}}(j) \in [1.0, 10.0]$ is patient $j$'s composite clinical risk score.
-- $P_{\text{detour}} = 2000$ represents a $2\text{ km}$ equivalent penalty factor per point of unaddressed clinical risk, ensuring critical cases ($\text{Risk} \to 10$) are scheduled earliest without inducing illogical geographic zig-zags.
+- $P_{\text{detour}} = 2000$ represents a $2\text{ km}$ equivalent distance penalty per point of unaddressed clinical risk, compelling the solver to visit critical mothers ($\text{Risk} \to 10$) earliest in the shift without inducing extreme geometric detours.
 
-### 3. Rothfusz Heat Index Formulation ($\text{HI}_C$)
-Maternal thermoregulation is vulnerable to heat stress. Ambient temperature ($T_C$) and relative humidity ($\text{RH}$) from Open-Meteo are converted to apparent heat index via the National Weather Service (NWS) Rothfusz regression approximation:
+### 3. Rothfusz Apparent Heat Index ($\text{HI}_C$)
+Maternal physiological thermoregulation is vulnerable to ambient heat stress. Ambient temperature ($T_C$) and relative humidity ($\text{RH}$) from Open-Meteo are converted to apparent heat index via the National Weather Service (NWS) Rothfusz regression approximation:
 
 $$T_F = 1.8 \, T_C + 32$$
 
@@ -255,63 +499,31 @@ $$\text{HI}_F = 0.5 \left(T_F + 61.0 + 1.2(T_F - 68.0) + 0.094\,\text{RH}\right)
 
 $$\text{HI}_C = \frac{\text{HI}_F - 32}{1.8}$$
 
-When $\text{HI}_C > 35.0^\circ\text{C}$ or ambient $\text{PM}_{2.5} > 100\,\mu\text{g/m}^3$, environmental compounding multipliers are applied to the clinical risk evaluation.
+When $\text{HI}_C > 35.0^\circ\text{C}$ or ambient $\text{PM}_{2.5} > 100\,\mu\text{g/m}^3$, environmental compounding multipliers are applied to physiological risk evaluations.
 
-### 4. Multi-Factor Clinical Risk Scoring & Longitudinal Trend Compounding
-The system synthesizes baseline vitals, historical EHR shifts, and environmental stressors into a bounded composite score:
+### 4. Composite Clinical Risk & Longitudinal Drift Score
+The engine calculates an overall bounded clinical score by synthesizing baseline vitals, historical EHR shifts, and planetary stressors:
 
 $$S_{\text{composite}} = \min\left(10.0, \, \left(S_{\text{base}} + \Delta S_{\text{EHR}}\right) \times \prod_{k} M_{\text{env}, k}\right)$$
 
 where:
-- $S_{\text{base}} = 1.0$ (baseline) $+ 3.0$ (Stage 1 Hypertension) $+ 5.0$ (Severe Hypertension / Preeclampsia) $+ 2.0$ (Anemia) $+ 4.0$ (Severe Anemia) $+ 2.0$ (Elevated Glucose) $+ 4.0$ (Gestational Diabetes) $+ 1.5$ (Symptom Complaints).
-- $\Delta S_{\text{EHR}} = +2.0$ if $\Delta\text{Hb} \le -1.5\text{ g/dL}$ (longitudinal hemoglobin drop) $+ 2.0$ if $\Delta\text{SBP} \ge +20\text{ mmHg}$ or $\Delta\text{DBP} \ge +15\text{ mmHg}$ (blood pressure surge).
+- $S_{\text{base}} = 1.0$ (baseline) $+ 3.0$ (Stage 1 Hypertension: $\text{SBP} \ge 140 \lor \text{DBP} \ge 90$) $+ 5.0$ (Severe Hypertension / Preeclampsia: $\text{SBP} \ge 160 \lor \text{DBP} \ge 110$) $+ 2.0$ (Anemia: $\text{Hb} < 11.0\text{ g/dL}$) $+ 4.0$ (Severe Anemia: $\text{Hb} < 7.0\text{ g/dL}$) $+ 2.0$ (Elevated Glucose: $> 140\text{ mg/dL}$) $+ 4.0$ (Gestational Diabetes: $> 200\text{ mg/dL}$) $+ 1.5$ (Symptom Complaints).
+- $\Delta S_{\text{EHR}} = +2.0$ if $\Delta\text{Hb} \le -1.5\text{ g/dL}$ (longitudinal hemoglobin drop) $+ 2.0$ if $\Delta\text{SBP} \ge +20\text{ mmHg} \lor \Delta\text{DBP} \ge +15\text{ mmHg}$ (blood pressure surge).
 - $M_{\text{env}, k}$ applies compounding multipliers: Extreme Heat ($\text{HI}_C > 35^\circ\text{C} \implies \times 1.3$) and High Particulates ($\text{PM}_{2.5} > 100\,\mu\text{g/m}^3 \implies \times 1.2$).
 - **Stratification Thresholds:** `LOW` ($[1.0, 4.0)$), `MODERATE` ($[4.0, 7.0)$), `HIGH` ($[7.0, 9.0)$), and `CRITICAL` ($[9.0, 10.0]$).
 
 ---
 
-## Unified Technology Stack
-
-| Domain | Subsystem | Technologies | Functional Specification |
-| :--- | :--- | :--- | :--- |
-| **Frontend & Digital Channels** | Web Portals & Dashboards | Next.js 14 (App Router), React, TypeScript | Role-based clinical portals (`/asha`, `/doctor`, `/admin`) with responsive UI, dynamic search, and patient directory management |
-| | Design, Layout & Motion | Tailwind CSS, Framer Motion, Lucide React | High-contrast clinical visual hierarchy, fluid micro-interactions, modal overlays, and accessible status indicators |
-| | Real-Time Client Transport | Socket.IO Client | Sub-second listener binding for `new_risk_assessment`, `emergency_alert`, and live chat message streaming |
-| | Progressive Web App (PWA) | Web Manifest (`manifest.json`), Service Worker (`sw.js`) | Standalone home-screen installation on mobile viewports; network-first caching strategy for offline operational resilience |
-| | Mobile Patient Channel | Telegram Bot API, `telegram_poller.py` | Universal patient access requiring no app download; handles 7 Indic languages, voice note receipt, and prescription delivery |
-| **Orchestration & Clinical Engine** | API Gateway & Web Server | FastAPI (Python 3.10+), Uvicorn, ASGI | High-performance asynchronous REST backend orchestrating intake endpoints, auth handshakes, and event routing |
-| | Real-Time Event Engine | Python-SocketIO (`python-socketio[asgi]`) | Bidirectional WebSocket server broadcasting priority RED emergency alerts and multi-user chat threads |
-| | Multi-Agent Orchestration | LangGraph (`StateGraph`), LangChain Core | State-driven multi-agent execution pipeline with conditional routing, tool binding, and `MemorySaver` HITL checkpointing |
-| | Primary LLM Provider | Groq API (`openai/gpt-oss-120b`) | Primary high-throughput inference engine producing structured Pydantic `GuidanceOutput` representations |
-| | Fallback LLM Providers | Groq (`qwen/qwen3.6-27b`) → Google Gemini (`gemini-2.5-flash`) | Automatic multi-tier failover mechanism activated on rate limits, quota exhaustion, or API connectivity faults |
-| **Indic AI & Environmental APIs** | Indic Speech-to-Text (STT) | Sarvam AI (`saaras:v3`) | High-accuracy speech transcription for Indian languages from `.oga` / `.wav` voice recordings |
-| | Clinical Entity Extraction | Sarvam AI (`sarvam-30b`) | Zero-shot structured JSON extraction parsing free-form ASHA vocal observations into validated clinical fields |
-| | Audio Conversion Pipeline | `ffmpeg` | In-memory / tempfile conversion of Telegram `.oga` Opus audio streams to linear 16-bit PCM `.wav` format |
-| | Multilingual Translation | Google Gemini 2.5 Flash + Groq Fallback | Dynamic multi-key rotational translation across Hindi, Marathi, Kannada, Telugu, Tamil, Bengali, and English |
-| | Meteorological & Air Quality | Open-Meteo Weather API & Air Quality API | Real-time coordinate-based extraction of temperature, apparent temperature, relative humidity, and $\text{PM}_{2.5}$ / $\text{PM}_{10}$ |
-| | Geolocation Services | OpenStreetMap Nominatim API | Reverse-geocoding GPS coordinates into human-readable rural administrative blocks, districts, and villages |
-| **Optimization & Operations** | Route & Shift Optimization | Google OR-Tools (`pywrapcp`, `RoutingModel`) | Solves Vehicle Routing Problem (VRP) with custom cost callbacks balancing Haversine distances against clinical risk scores |
-| | Navigation Integration | Google Maps Universal URLs | Generates deep-linked turn-by-turn navigation URLs with auto-selected travel modes (`walking` vs. `two-wheeler`) |
-| **Database, Security & Tracing** | Cloud Database (Production) | Serverless PostgreSQL via Neon Cloud, SQLModel | Scalable cloud PostgreSQL with connection pooling, automated migrations, and AWS EBS AES-256 storage encryption |
-| | Local Database (Edge / Dev) | SQLite, SQLCipher (`pysqlcipher`) | Lightweight zero-config development database with full-file AES-256 encryption when `SQLCIPHER_KEY` is provided |
-| | Interoperability Standards | HL7 FHIR (`BaseEHRProvider`, `MockFHIRProvider`) | Clinical observation payloads utilizing LOINC codes (`85354-9` for Blood Pressure, `718-7` for Hemoglobin) |
-| | Cryptographic Authentication | PyJWT (HS256), Passlib (PBKDF2-HMAC-SHA256) | Stateless 24-hour bearer tokens, NIST-compliant password hashing (100,000 iterations), and role-based access control |
-| | Patient Referral Sharing | `qrcode` (Python), Time-Limited JWTs | Generates secure, encrypted 24-hour QR codes allowing inter-facility clinicians to inspect patient records |
-| | Observability & Tracing | Arize Phoenix, OpenInference, OpenTelemetry | Distributed tracing collector (`http://localhost:6006`) tracking multi-agent graph traversal, latency, and LLM evaluations |
-| | Offline Queue Engine | Redis (`RPUSH`/`BLPOP`) / `EmbeddedQueueRegistry` | Dual-mode resilient event queue with exponential backoff retry to buffer outbound notifications during network loss |
-
----
-
 ## Security, Interoperability & Clinical Privacy
 
-- **Personally Identifiable Information (PII) Isolation**: Raw phone numbers, patient names, and Telegram chat IDs are stripped at the API boundary. The multi-agent LangGraph orchestrator processes only pseudonymized identifiers (`mother_id`), masking names as `[PATIENT_ANONYMOUS]` within LLM context prompts.
-- **Role-Based Access Control (RBAC)**: Enforced bi-directionally at both the FastAPI API layer via `HTTPBearer` dependencies and at the Next.js middleware boundary (`middleware.ts`). Restricts clinical actions across three distinct roles: `admin`, `doctor`, and `asha`.
+- **Personally Identifiable Information (PII) Isolation**: Raw phone numbers, patient names, and Telegram identifiers are stripped at the API boundary. The multi-agent LangGraph orchestrator processes only pseudonymized identifiers (`mother_id`), masking names as `[PATIENT_ANONYMOUS]` within LLM context prompts.
+- **Dual-Layer Role-Based Access Control (RBAC)**: Enforced bidirectionally at the FastAPI layer via `HTTPBearer` dependencies and at the Next.js edge boundary (`middleware.ts`). Restricts system actions across three distinct roles: `admin`, `doctor`, and `asha`.
 - **NIST-Standard Password Hashing**: Utilizes PBKDF2 with HMAC-SHA256, a 16-byte cryptographically secure salt, and 100,000 iterations to withstand brute-force precomputation attacks.
 - **Dual-Tier Encryption Architecture**:
   - *Cloud Production*: Neon Serverless PostgreSQL enforces SSL/TLS in transit and hardware-level AES-256 encryption at rest across AWS EBS volumes.
   - *Edge / Offline Fallback*: SQLite database files can be encrypted end-to-end with 256-bit AES via SQLCipher integration (`SQLCIPHER_KEY`).
 - **Cryptographic Referral QR Tokens**: Inter-facility patient records are shared via time-delimited (24-hour) JWT tokens encoded as QR codes. Unauthorized scans automatically redirect to authenticated clinical login screens before decrypted vitals are returned.
-- **HL7 FHIR & Open Health Interoperability**: Built with a modular `BaseEHRProvider` interface emitting standardized FHIR JSON observation bundles with recognized LOINC identifiers, providing an architectural blueprint for integration into India's Ayushman Bharat Digital Mission (ABDM) and hospital EHR systems.
+- **HL7 FHIR & Open Health Interoperability**: Built with a modular `BaseEHRProvider` interface emitting standardized FHIR JSON observation bundles with recognized LOINC identifiers (`85354-9` for Blood Pressure panels, `718-7` for Hemoglobin), providing an architectural blueprint for integration into India's Ayushman Bharat Digital Mission (ABDM).
 
 ---
 
@@ -354,7 +566,7 @@ MatruKavach AI/
 │   │   ├── asha-maternal-dashboard.jpg
 │   │   ├── doctor-consultation-qr.png
 │   │   └── admin-orchestrator.jpg
-│   ├── architecture.png         # Legacy system architecture diagram
+│   ├── architecture.png         # Legacy architecture diagram
 │   ├── features_inventory.md    # Exhaustive technical feature tracking manifest
 │   ├── instructions.txt         # Operational notes
 │   └── user_flow_v2.png         # Legacy user flow diagram
@@ -467,7 +679,7 @@ In a separate terminal instance (to visualize multi-agent LangGraph traces):
 ```bash
 phoenix run
 ```
-*Phoenix UI will be accessible at: `http://localhost:6006`*
+*Phoenix UI will be accessible locally at: `http://localhost:6006`*
 
 #### Step D: Initialize the Next.js Frontend
 In a separate terminal instance:
@@ -496,9 +708,9 @@ docker-compose down
 
 ---
 
-## Impact Metrics & Target Outcomes
+## Impact Metrics & Operational Benchmarks
 
-| Outcome Metric | Baseline Operational Target | Clinical Significance |
+| Outcome Metric | Baseline Operational Target | Clinical & Systems Significance |
 | :--- | :--- | :--- |
 | **Emergency RED Alert Latency** | **< 2.0 Seconds** (via Socket.IO WebSockets) | Guarantees immediate notification across frontline workers and physicians upon detection of critical hemorrhage or eclampsia symptoms. |
 | **Early Complication Detection Window** | **24 to 72 Hours** prior to acute manifestation | Longitudinal vital drift tracking alerts clinicians before high-risk preeclampsia or severe anemia causes irreversible organ damage. |
@@ -508,4 +720,8 @@ docker-compose down
 
 ---
 
+<div align="center">
+
 *MatruKavach AI — Built to protect every mother. Powered by Multi-Agent AI. Delivered to the frontline.*
+
+</div>
