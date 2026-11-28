@@ -6,11 +6,20 @@
 
 **An autonomous clinical decision-support and emergency referral routing platform engineered to eliminate preventable maternal mortality across rural and underserved populations.**
 
-[![Live Platform](https://img.shields.io/badge/Live_Platform-matru--kavach--ai.vercel.app-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://matru-kavach-ai.vercel.app)
-[![Core Technology Stack](https://img.shields.io/badge/Tech_Stack-Next.js_14_%7C_FastAPI_%7C_LangGraph_%7C_Sarvam_AI_%7C_OR--Tools-0052CC?style=for-the-badge)](https://github.com/sumithshetty2005/MatruKavach-AI)
-[![Observability Tracing](https://img.shields.io/badge/Observability-Arize_Phoenix_OTel-FF6B6B?style=for-the-badge&logo=opentelemetry&logoColor=white)](https://phoenix.arize.com/)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-matru--kavach--ai.vercel.app-000000?style=flat-square&logo=vercel&logoColor=white)](https://matru-kavach-ai.vercel.app)
+[![Core Stack](https://img.shields.io/badge/Core_Stack-Next.js_14_%7C_FastAPI_%7C_LangGraph_%7C_OR--Tools-0052CC?style=flat-square)](https://github.com/sumithshetty2005/MatruKavach-AI)
+[![Observability](https://img.shields.io/badge/Observability-Arize_Phoenix_OTel-FF6B6B?style=flat-square&logo=opentelemetry&logoColor=white)](https://phoenix.arize.com/)
+[![HL7 FHIR | LOINC](https://img.shields.io/badge/HL7_FHIR-LOINC_Standards-0D9488?style=flat-square)](https://loinc.org)
 
-[Problem & Thesis](#problem-statement--clinical-context) • [UI Showcase](#product-interface-showcase) • [High-Level Design (HLD)](#high-level-design-hld) • [Low-Level Design (LLD)](#low-level-design-lld) • [Mathematical Models](#clinical-decision-support--mathematical-formulations) • [Security & Privacy](#security-interoperability--clinical-privacy) • [Local Deployment](#local-environment-setup--deployment-guide)
+<br/>
+
+[![01 Clinical Thesis](https://img.shields.io/badge/01-Clinical_Thesis-1E293B?style=flat-square)](#problem-statement--clinical-context)
+[![02 UI Showcase](https://img.shields.io/badge/02-UI_Showcase-1E293B?style=flat-square)](#product-interface-showcase)
+[![03 System HLD](https://img.shields.io/badge/03-System_HLD-1E293B?style=flat-square)](#high-level-design-hld)
+[![04 System LLD](https://img.shields.io/badge/04-System_LLD-1E293B?style=flat-square)](#low-level-design-lld)
+[![05 Math Models](https://img.shields.io/badge/05-Math_Models-1E293B?style=flat-square)](#clinical-decision-support--mathematical-formulations)
+[![06 Security](https://img.shields.io/badge/06-Security-1E293B?style=flat-square)](#security-interoperability--clinical-privacy)
+[![07 Quick Start](https://img.shields.io/badge/07-Quick_Start-1E293B?style=flat-square)](#local-environment-setup--deployment-guide)
 
 </div>
 
@@ -33,32 +42,56 @@ Preventable maternal mortality remains an intractable public health challenge ac
 
 ## Product Interface Showcase
 
-<table>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/landing-hero.png" alt="Public Maternal Health Gateway" />
-      <br />
-      <em><b>Public Maternal Health Gateway</b><br />Universal landing portal supporting 7-language Indic localization, institutional onboarding, and authenticated routing across ASHA, Doctor, and Administrative workspaces.</em>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/asha-maternal-dashboard.jpg" alt="ASHA Clinical Triage & Profile" />
-      <br />
-      <em><b>ASHA Frontline Clinical Triage & Profile</b><br />Active patient surveillance hub displaying historical risk ratings (1–10), longitudinal EHR baselines, vital trajectory logs, and frontline consultation journals.</em>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/doctor-consultation-qr.png" alt="Doctor Consultation & QR Referral Hub" />
-      <br />
-      <em><b>Doctor Consultation Hub & Secure QR Share</b><br />Clinician consultation suite featuring vital inspection, prescription authoring, and time-delimited (24h) cryptographic JWT QR code generation for secure inter-facility referrals.</em>
-    </td>
-    <td width="50%" align="center">
-      <img src="docs/screenshots/admin-orchestrator.jpg" alt="Admin Multi-Agent Orchestrator" />
-      <br />
-      <em><b>Admin Multi-Agent Orchestration Hub</b><br />System-wide operational command center tracking caseload distributions, ASHA shift progress, dynamic care-team allocations, and real-time risk stratification curves.</em>
-    </td>
-  </tr>
-</table>
+<p align="center">
+  <img src="docs/screenshots/landing-hero.png" alt="Public Maternal Health Gateway" width="100%" />
+  <br />
+  <em><b>Public Maternal Health Gateway:</b> High-accessibility public health landing portal featuring 7-language Indic localization, patient onboarding, and authenticated role access across ASHA, Doctor, and Administrative workspaces.</em>
+</p>
+
+<br />
+
+<p>
+  <img align="left" width="54%" src="docs/screenshots/asha-maternal-dashboard.png" alt="ASHA Frontline Clinical Triage & Profile" />
+  <h3>ASHA Frontline Clinical Triage & Surveillance</h3>
+  <ul>
+    <li><b>Maternal Case Monitoring:</b> Active patient surveillance records (<a href="file:///c:/Users/user/OneDrive/Desktop/MatruKavach AI/frontend/app/asha/mother/[id]/page.tsx"><code>/asha/mother/[id]</code></a>) with gestational age tracking, location tagging, and status indicators.</li>
+    <li><b>Historical Risk Timeline:</b> Chronological assessment logs displaying AI composite risk scores (1–10) with level categorization (<code>LOW</code>, <code>MODERATE</code>, <code>HIGH</code>, <code>CRITICAL</code>).</li>
+    <li><b>Longitudinal Baseline Integration:</b> Direct synchronization with HL7 FHIR baseline hemoglobin and blood pressure observations to monitor physiological drift.</li>
+    <li><b>Frontline Consultation Journal:</b> Real-time logging of field observations, dietary guidance, and instant emergency escalation notifications.</li>
+  </ul>
+</p>
+
+<br clear="both"/>
+
+---
+
+<p>
+  <img align="right" width="54%" src="docs/screenshots/doctor-consultation-qr.png" alt="Doctor Consultation Hub & Secure QR Share" />
+  <h3>Doctor Clinical Consultation & Inter-Facility Transfer</h3>
+  <ul>
+    <li><b>Clinical Anomaly Auditing:</b> Deep inspection of vital metrics, flagged pathologies (<code>Hypertension Level 1</code>, <code>Preeclampsia Risk</code>, <code>Severe Anemia</code>), and environmental compounding stressors.</li>
+    <li><b>Prescription & Care Plan Authoring:</b> Clinical workspace for diagnostic observations, therapeutic medication regimens (Rx), and contextual nutrition protocols automatically dispatched to patient channels.</li>
+    <li><b>Time-Delimited Cryptographic QR Sharing:</b> Generates 24-hour cryptographically signed HS256 JWT tokens encoded into vector QR codes (<a href="file:///c:/Users/user/OneDrive/Desktop/MatruKavach AI/backend/routers/share.py"><code>share.py</code></a>) for PII-free inter-facility referral handoffs.</li>
+    <li><b>Zero-PII Referral Decryption:</b> Inter-hospital scanning workflow dynamically authenticating authorized medical officers before presenting decrypted vital histories.</li>
+  </ul>
+</p>
+
+<br clear="both"/>
+
+---
+
+<p>
+  <img align="left" width="54%" src="docs/screenshots/admin-orchestrator.png" alt="Admin Multi-Agent Orchestrator" />
+  <h3>Admin Multi-Agent Command & Operations Research</h3>
+  <ul>
+    <li><b>Population Health Telemetry:</b> Executive command center monitoring total registered mothers, active medical officers, frontline ASHA workers, and critical emergency caseloads.</li>
+    <li><b>Dynamic Care-Team Reallocation:</b> Instant, zero-latency assignment matrix pairing frontline health workers and supervising physicians with high-risk expectant mothers.</li>
+    <li><b>ASHA Shift Progress Tracking:</b> Operational oversight tracking completed, in-progress, and pending home visits synthesized via the Google OR-Tools VRP routing solver.</li>
+    <li><b>Epidemiological Caseload Curves:</b> Real-time population risk stratification tracking across Low, Moderate, High, and Critical cohorts to allocate emergency clinical resources proactively.</li>
+  </ul>
+</p>
+
+<br clear="both"/>
 
 ---
 
@@ -563,9 +596,9 @@ MatruKavach AI/
 ├── docs/
 │   ├── screenshots/             # Production UI interface captures
 │   │   ├── landing-hero.png
-│   │   ├── asha-maternal-dashboard.jpg
+│   │   ├── asha-maternal-dashboard.png
 │   │   ├── doctor-consultation-qr.png
-│   │   └── admin-orchestrator.jpg
+│   │   └── admin-orchestrator.png
 │   ├── architecture.png         # Legacy architecture diagram
 │   ├── features_inventory.md    # Exhaustive technical feature tracking manifest
 │   ├── instructions.txt         # Operational notes
